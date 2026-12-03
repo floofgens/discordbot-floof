@@ -3,7 +3,7 @@ import { config } from '../config';
 import { Database } from '../shared/Database';
 import { Ticket, TicketPhrase, TicketUpdate } from '../types';
 import { PostAction, getE621Post, getE621User, spoilerOrBlacklist } from './e621-utils';
-import { getAuthor, getColor, parseMarkdownToField, getFields } from './event-utils';
+import { getAuthor, getColor, getFields } from './event-utils';
 import { humanizeCapitalization } from './string-utils';
 import { shouldAlert } from './ticket-utils';
 
@@ -106,17 +106,10 @@ function getURL(ticket: Ticket): string {
 async function createEmbedFromTicket(ticket: Ticket): Promise<EmbedBuilder> {
   return new EmbedBuilder()
     .setTitle(getTitle(ticket))
-    .setURL(await getURL(ticket))
+    .setURL(getURL(ticket))
     .setAuthor(getAuthor(ticket))
     .setColor(getColor(ticket))
-    .setFields(
-      {
-        name: 'Reason',
-        value: await parseMarkdownToField(ticket.reason),
-        inline: false
-      },
-      ...getFields(ticket)
-    )
+    .setFields(...getFields(ticket))
     .setFooter({ text: `Ticket #${ticket.id}` });
 }
 
