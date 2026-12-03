@@ -114,7 +114,6 @@ async function createEmbedFromAppeal(appeal: Appeal, flag: PostFlag | null, post
     .setAuthor(getAuthor(appeal))
     .setColor(getColor(appeal))
     .setFields(
-      { name: 'Reason', value: await parseMarkdownToField(appeal.reason), inline: false },
       ...getFields({ ...appeal, category: getCategoryLabel(appeal.category) }),
       ...(await getCustomFields(flag))
     )
