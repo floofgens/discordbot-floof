@@ -13,7 +13,7 @@ class GuildMemberAddEvent implements Event<Client, 'guildMemberAdd'> {
     const channel = await member.guild.channels.fetch(settings.new_member_channel_id) as GuildTextBasedChannel;
     if (!channel) return;
 
-    const content = `${member.toString()}'s (${member.id}) e621 and discord account(s):\n${await getE621Alts(member.id, member.guild)}`;
+    const content = `${member.toString()}'s (${member.id}) Floofgens and discord account(s):\n${await getE621Alts(member.id, member.guild)}`;
     channel.send(content).catch(console.error);
 
     if (settings.moderator_channel_id && content.includes('[BANNED]')) {

@@ -40,7 +40,7 @@ async function handleLinkCreate(client: Client, interaction: ChatInputCommandInt
     fields: [
       { name: 'Admin', value: `${interaction.user} (${interaction.user.id})`, inline: false },
       { name: 'Discord User', value: `${user} (${user.id})`, inline: false },
-      { name: 'E621 User', value: `${config.E621_BASE_URL}/users/${e621Id}`, inline: false },
+      { name: 'Floofgens User', value: `${config.E621_BASE_URL}/users/${e621Id}`, inline: false },
     ],
   });
 
@@ -89,7 +89,7 @@ async function handleLinkRemove(client: Client, interaction: ChatInputCommandInt
     fields: [
       { name: 'Admin', value: `${interaction.user} (${interaction.user.id})`, inline: false },
       { name: 'Discord User', value: `${user} (${user.id})`, inline: false },
-      { name: 'E621 User', value: `${config.E621_BASE_URL}/users/${e621Id}`, inline: false },
+      { name: 'Floofgens User', value: `${config.E621_BASE_URL}/users/${e621Id}`, inline: false },
     ],
   });
 
@@ -105,7 +105,7 @@ export default {
   name: 'link',
   data: new SlashCommandBuilder()
     .setName('link')
-    .setDescription('Manually link discord users and e621 users.')
+    .setDescription('Manually link discord users and Floofgens users.')
     .setIntegrationTypes(ApplicationIntegrationType.GuildInstall)
     .setContexts(InteractionContextType.Guild)
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageGuild)
@@ -121,7 +121,7 @@ export default {
         .addIntegerOption(option =>
           option
             .setName('e621-id')
-            .setDescription('The id of the e621 user.')
+            .setDescription('The id of the Floofgens user.')
             .setRequired(true)))
     .addSubcommand(subcommand =>
       subcommand
@@ -135,7 +135,7 @@ export default {
         .addIntegerOption(option =>
           option
             .setName('e621-id')
-            .setDescription('The id of the e621 user.')
+            .setDescription('The id of the Floofgens user.')
             .setRequired(true))),
 
   handler: async function (client: Client, interaction: ChatInputCommandInteraction) {

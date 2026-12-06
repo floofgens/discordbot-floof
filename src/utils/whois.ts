@@ -46,7 +46,7 @@ export async function handleWhoIsInteraction(interaction: CommandInteraction, va
   await interaction.editReply({
     embeds: [{
       ...SetSeverity('info'),
-      description: `<@${user.id}>'s (${user.id}) e621 and discord account(s):\n${content}`,
+      description: `<@${user.id}>'s (${user.id}) Floofgens and discord account(s):\n${content}`,
     }],
   });
 }
