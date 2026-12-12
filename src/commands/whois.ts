@@ -5,14 +5,14 @@ export default {
   name: 'whois',
   data: new SlashCommandBuilder()
     .setName('whois')
-    .setDescription("Find a user's e621 account from their discord account, or vice versa.")
+    .setDescription("Find a user's Floofgens account from their discord account, or vice versa.")
     .setIntegrationTypes(ApplicationIntegrationType.GuildInstall)
     .setContexts(InteractionContextType.Guild)
     .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
     .addStringOption(option =>
       option
         .setName('user')
-        .setDescription('The discord user mention, or ID, to find the e621 user of.')
+        .setDescription('The discord user mention, or ID, to find the Floofgens user of.')
         .setRequired(true)),
 
   handler: async function (client: Client, interaction: ChatInputCommandInteraction) {

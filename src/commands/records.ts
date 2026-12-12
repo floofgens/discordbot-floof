@@ -13,12 +13,12 @@ export default {
     .addUserOption(option =>
       option
         .setName('user')
-        .setDescription('The discord user to find the e621 user of.')
+        .setDescription('The discord user to find the Floofgens user of.')
         .setRequired(false))
     .addStringOption(option =>
       option
         .setName('id')
-        .setDescription('The discord user id to find the e621 user of.')
+        .setDescription('The discord user id to find the Floofgens user of.')
         .setRequired(false)),
   handler: async function (client: Client, interaction: ChatInputCommandInteraction) {
     await deferInteraction(interaction);

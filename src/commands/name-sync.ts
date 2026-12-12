@@ -6,13 +6,13 @@ export default {
   name: 'name-sync',
   data: new SlashCommandBuilder()
     .setName('name-sync')
-    .setDescription('Sync your discord nickname to your e621 name.')
+    .setDescription('Sync your discord nickname to your Floofgens name.')
     .setIntegrationTypes(ApplicationIntegrationType.GuildInstall, ApplicationIntegrationType.UserInstall)
     .setContexts(InteractionContextType.Guild, InteractionContextType.BotDM)
     .addIntegerOption(option =>
       option
         .setName('id')
-        .setDescription('The id of the e621 user to sync your nickname to.')
+        .setDescription('The id of the Floofgens user to sync your nickname to.')
         .setRequired(false)),
   handler: async function (client: Client, interaction: ChatInputCommandInteraction) {
     await interaction.deferReply({ flags: [MessageFlags.Ephemeral] });
