@@ -6,14 +6,14 @@ export default {
   name: 'finduser',
   data: new SlashCommandBuilder()
     .setName('finduser')
-    .setDescription("Find a user's discord account based on their Floofgens username or id.")
+    .setDescription("Find a user's discord account based on their floofgens username or id.")
     .setIntegrationTypes(ApplicationIntegrationType.GuildInstall)
     .setContexts(InteractionContextType.Guild)
     .setDefaultMemberPermissions(PermissionFlagsBits.BanMembers)
     .addStringOption(option =>
       option
         .setName('user')
-        .setDescription('The Floofgens username or id to find the discord user of.')
+        .setDescription('The floofgens username or id to find the discord user of.')
         .setRequired(true)),
   handler: async function (client: Client, interaction: ChatInputCommandInteraction) {
     await deferInteraction(interaction);
